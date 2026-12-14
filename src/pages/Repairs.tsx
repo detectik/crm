@@ -3,7 +3,9 @@ import { Plus, Search, Wrench, X, Edit2, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import type { Repair, Client } from '../types/database'
-import { cn, formatCurrency, formatDate } from '../lib/utils'
+import { cn, formatCurrency, formatDate } from '../lib/utils';
+
+
 
 const statusLabels: Record<string, string> = {
   received: 'Recibido',

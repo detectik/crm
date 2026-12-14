@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext'
 import type { Client } from '../types/database'
 import { cn } from '../lib/utils'
 
+
 const emptyForm = {
   name: '',
   email: '',

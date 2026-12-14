@@ -3,7 +3,9 @@ import { Plus, Search, CreditCard, X, Edit2, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import type { Payment, Client } from '../types/database'
-import { cn, formatCurrency, formatDate } from '../lib/utils'
+import { cn, formatCurrency, formatDate } from '../lib/utils';
+
+
 
 const methodLabels: Record<string, string> = {
   cash: 'Efectivo',
