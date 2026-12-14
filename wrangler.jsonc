@@ -1,0 +1,11 @@
+{
+  "name": "crm",
+  "compatibility_date": "2026-12-14",
+  "build": {
+    "command": "VITE_SUPABASE_URL='https://jflcinpqrznicbcvwlam.supabase.co' VITE_SUPABASE_ANON_KEY='sb_publishable_vmMYkW_SMkrkhO7ctw20mw_ToNEtbHx' VITE_TURNSTILE_SITE_KEY='0x4AAAAAAGvoGHskNZ7reD-A' npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
