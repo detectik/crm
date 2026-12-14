@@ -3,7 +3,7 @@ import { Plus, Search, FolderKanban, X, Edit2, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import type { Project, Client } from '../types/database'
-import { cn, formatCurrency, formatDate } from '../lib/utils'
+
 
 const typeLabels: Record<string, string> = {
   website: 'Sitio web',

@@ -3,7 +3,7 @@ import { Plus, Search, Lightbulb, X, Edit2, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import type { Idea } from '../types/database'
-import { cn } from '../lib/utils'
+
 
 const statusLabels: Record<string, string> = {
   inbox: 'Bandeja',
