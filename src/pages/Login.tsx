@@ -71,7 +71,7 @@ export default function Login() {
 
     setLoading(true)
     const action = isRegister ? signUp : signIn
-    const { error } = await action(email, password)
+    const { error } = await action(email, password, captchaToken || undefined)
     setLoading(false)
 
     if (error) {
