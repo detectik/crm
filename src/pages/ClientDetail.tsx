@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft, User, Building2, Phone, Mail, MapPin, FileText,
-  Wrench, FolderKanban, CreditCard, Plus, Edit2
+  ArrowLeft, Phone, Mail, MapPin, FileText,
+  Wrench, FolderKanban, CreditCard, Plus
 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
