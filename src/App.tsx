@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
 import Clients from './pages/Clients'
+import ClientDetail from './pages/ClientDetail'
 import Repairs from './pages/Repairs'
 import Projects from './pages/Projects'
 import Ideas from './pages/Ideas'
@@ -42,6 +43,7 @@ export default function App() {
       >
         <Route index element={<Dashboard />} />
         <Route path="clientes" element={<Clients />} />
+        <Route path="clientes/:id" element={<ClientDetail />} />
         <Route path="reparaciones" element={<Repairs />} />
         <Route path="proyectos" element={<Projects />} />
         <Route path="ideas" element={<Ideas />} />

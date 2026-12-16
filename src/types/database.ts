@@ -22,6 +22,8 @@ export interface Database {
           address: string | null
           notes: string | null
           type: 'individual' | 'business'
+          relationship: 'puntual' | 'recurrente' | 'contrato'
+          last_contact_at: string | null
         }
         Insert: {
           id?: string
@@ -35,6 +37,8 @@ export interface Database {
           address?: string | null
           notes?: string | null
           type?: 'individual' | 'business'
+          relationship?: 'puntual' | 'recurrente' | 'contrato'
+          last_contact_at?: string | null
         }
         Update: {
           id?: string
@@ -48,6 +52,8 @@ export interface Database {
           address?: string | null
           notes?: string | null
           type?: 'individual' | 'business'
+          relationship?: 'puntual' | 'recurrente' | 'contrato'
+          last_contact_at?: string | null
         }
       }
       repairs: {
@@ -121,7 +127,7 @@ export interface Database {
           client_id: string | null
           title: string
           description: string | null
-          type: 'website' | 'app' | 'pwa' | 'automation' | 'other'
+          type: 'website' | 'app' | 'pwa' | 'automation' | 'network' | 'support' | 'other'
           status: 'idea' | 'quoted' | 'in_progress' | 'review' | 'completed' | 'cancelled'
           budget: number | null
           deadline: string | null
@@ -135,7 +141,7 @@ export interface Database {
           client_id?: string | null
           title: string
           description?: string | null
-          type?: 'website' | 'app' | 'pwa' | 'automation' | 'other'
+          type?: 'website' | 'app' | 'pwa' | 'automation' | 'network' | 'support' | 'other'
           status?: 'idea' | 'quoted' | 'in_progress' | 'review' | 'completed' | 'cancelled'
           budget?: number | null
           deadline?: string | null
@@ -149,7 +155,7 @@ export interface Database {
           client_id?: string | null
           title?: string
           description?: string | null
-          type?: 'website' | 'app' | 'pwa' | 'automation' | 'other'
+          type?: 'website' | 'app' | 'pwa' | 'automation' | 'network' | 'support' | 'other'
           status?: 'idea' | 'quoted' | 'in_progress' | 'review' | 'completed' | 'cancelled'
           budget?: number | null
           deadline?: string | null

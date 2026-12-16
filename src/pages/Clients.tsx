@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Plus, Search, User, Building2, Phone, Mail, Trash2, Edit2, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Plus, Search, User, Building2, Phone, Mail, Trash2, Edit2, X, ChevronRight } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../contexts/AuthContext'
 import type { Client } from '../types/database'
 import { cn } from '../lib/utils'
-
 
 const emptyForm = {
   name: '',
@@ -14,6 +14,19 @@ const emptyForm = {
   address: '',
   notes: '',
   type: 'individual' as 'individual' | 'business',
+  relationship: 'puntual' as 'puntual' | 'recurrente' | 'contrato',
+}
+
+const relationshipLabels: Record<string, string> = {
+  puntual: 'Puntual',
+  recurrente: 'Recurrente',
+  contrato: 'Contrato',
+}
+
+const relationshipColors: Record<string, string> = {
+  puntual: 'bg-slate-500/20 text-slate-300',
+  recurrente: 'bg-blue-500/20 text-blue-400',
+  contrato: 'bg-emerald-500/20 text-emerald-400',
 }
 
 export default function Clients() {
@@ -47,7 +60,9 @@ export default function Clients() {
     setModal(true)
   }
 
-  const openEdit = (c: Client) => {
+  const openEdit = (c: Client, e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
     setEditing(c)
     setForm({
       name: c.name,
@@ -57,6 +72,7 @@ export default function Clients() {
       address: c.address || '',
       notes: c.notes || '',
       type: c.type,
+      relationship: c.relationship || 'puntual',
     })
     setModal(true)
   }
@@ -67,12 +83,14 @@ export default function Clients() {
     setSaving(true)
 
     const payload = {
-      ...form,
+      name: form.name,
       email: form.email || null,
       phone: form.phone || null,
       document: form.document || null,
       address: form.address || null,
       notes: form.notes || null,
+      type: form.type,
+      relationship: form.relationship,
       user_id: user.id,
       updated_at: new Date().toISOString(),
     }
@@ -88,8 +106,10 @@ export default function Clients() {
     load()
   }
 
-  const remove = async (id: string) => {
-    if (!confirm('¿Eliminar este cliente?')) return
+  const remove = async (id: string, e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!confirm('¿Eliminar este cliente y todo su historial asociado?')) return
     await supabase.from('clients').delete().eq('id', id)
     load()
   }
@@ -141,9 +161,10 @@ export default function Clients() {
       ) : (
         <div className="space-y-2">
           {filtered.map((c) => (
-            <div
+            <Link
               key={c.id}
-              className="flex items-center gap-3 bg-slate-900/60 border border-slate-800 rounded-xl p-4 hover:border-slate-700 transition"
+              to={`/clientes/${c.id}`}
+              className="flex items-center gap-3 bg-slate-900/60 border border-slate-800 rounded-xl p-4 hover:border-slate-700 transition group"
             >
               <div
                 className={cn(
@@ -154,7 +175,12 @@ export default function Clients() {
                 {c.type === 'business' ? <Building2 size={18} /> : <User size={18} />}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-white truncate">{c.name}</p>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="font-medium text-white truncate">{c.name}</p>
+                  <span className={cn('text-[10px] px-1.5 py-0.5 rounded-full font-medium', relationshipColors[c.relationship || 'puntual'])}>
+                    {relationshipLabels[c.relationship || 'puntual']}
+                  </span>
+                </div>
                 <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-slate-500 mt-0.5">
                   {c.phone && (
                     <span className="inline-flex items-center gap-1">
@@ -168,21 +194,22 @@ export default function Clients() {
                   )}
                 </div>
               </div>
-              <div className="flex gap-1">
+              <div className="flex items-center gap-1">
                 <button
-                  onClick={() => openEdit(c)}
-                  className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-blue-400 transition"
+                  onClick={(e) => openEdit(c, e)}
+                  className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-blue-400 transition opacity-0 group-hover:opacity-100"
                 >
                   <Edit2 size={16} />
                 </button>
                 <button
-                  onClick={() => remove(c.id)}
-                  className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-red-400 transition"
+                  onClick={(e) => remove(c.id, e)}
+                  className="p-2 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-red-400 transition opacity-0 group-hover:opacity-100"
                 >
                   <Trash2 size={16} />
                 </button>
+                <ChevronRight size={18} className="text-slate-600 group-hover:text-slate-400" />
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}
@@ -217,6 +244,28 @@ export default function Clients() {
                   ))}
                 </div>
               </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-400 mb-1">Relación comercial</label>
+                <div className="flex gap-2">
+                  {(['puntual', 'recurrente', 'contrato'] as const).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setForm({ ...form, relationship: r })}
+                      className={cn(
+                        'flex-1 py-2 rounded-lg text-sm font-medium border transition',
+                        form.relationship === r
+                          ? 'bg-blue-600/20 border-blue-500 text-blue-400'
+                          : 'border-slate-700 text-slate-400 hover:border-slate-600'
+                      )}
+                    >
+                      {relationshipLabels[r]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-medium text-slate-400 mb-1">Nombre *</label>
                 <input
